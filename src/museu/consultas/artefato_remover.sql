@@ -1,0 +1,1 @@
+DELETE FROM artefato WHERE id_artefato = %(id)s;

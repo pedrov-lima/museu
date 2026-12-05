@@ -1,0 +1,1 @@
+DELETE FROM exposicao WHERE id_exposicao = %(id)s;

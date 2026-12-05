@@ -1,0 +1,1 @@
+SELECT id_categoria, nome FROM categoria WHERE id_categoria = %(id)s;

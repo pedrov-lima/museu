@@ -1,0 +1,1 @@
+DELETE FROM exposicao_artefato WHERE id_exposicao = %(id)s;

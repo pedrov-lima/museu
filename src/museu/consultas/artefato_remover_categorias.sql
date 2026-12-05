@@ -1,0 +1,1 @@
+DELETE FROM artefato_categoria WHERE id_artefato = %(id)s;
