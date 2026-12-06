@@ -104,7 +104,7 @@ Na vinculação de artefatos a uma exposição (`exposicao.adicionar_artefatos`)
 
 ```bash
 uv run museu relatorio artefatos --ano 2024               # consulta relatório de artefatos filtrando por ano
-uv run museu relatorio civilizacoes --nome egipcia        # consulta relatório de civilizações filtrando por nome
+uv run museu relatorio civilizacoes --nome Egípcia        # consulta relatório de civilizações filtrando por nome
 uv run museu relatorio categorias --min 1                 # lista categorias com ao menos o mínimo de artefatos
 uv run museu relatorio exposicoes --em 2026-06-01         # consulta exposições ativas na data informada
 uv run museu relatorio exposicoes-pequenas --max-artefatos 2 # lista exposições até o limite máximo de artefatos
