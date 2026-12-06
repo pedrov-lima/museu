@@ -1,3 +1,13 @@
+"""Interface de linha de comando (item 15), feita com argparse.
+
+Só lê argumentos, chama os serviços e formata a saída; não contém SQL nem
+regras de negócio. Códigos de saída:
+    0  sucesso
+    1  erro de validação ou de regra de negócio
+    2  uso incorreto (tratado pelo próprio argparse)
+    3  banco de dados indisponível
+"""
+
 import argparse
 import json
 import sys
@@ -85,7 +95,9 @@ def montar_parser() -> argparse.ArgumentParser:
     r.add_parser("civilizacoes").add_argument("--nome")
     r.add_parser("categorias").add_argument("--min", type=int, default=0)
     r.add_parser("exposicoes").add_argument("--em", help="AAAA-MM-DD")
-    r.add_parser("exposicoes-pequenas").add_argument("--max-artefatos", type=int, default=2)
+    r.add_parser("exposicoes-pequenas").add_argument(
+        "--max-artefatos", type=int, default=2
+    )
     r.add_parser("ranking-civilizacoes").add_argument("--min", type=int, default=0)
     return p
 
@@ -110,18 +122,26 @@ def _artefato(a):
         return art.obter(a.id)
     if a.acao == "criar":
         return art.criar(
-            nome=a.nome, id_local=a.local, id_periodo=a.periodo,
-            id_civilizacao=a.civilizacao, descricao=a.descricao,
+            nome=a.nome,
+            id_local=a.local,
+            id_periodo=a.periodo,
+            id_civilizacao=a.civilizacao,
+            descricao=a.descricao,
             data_aquisicao=a.data_aquisicao,
         )
     if a.acao == "atualizar":
         return art.atualizar(
-            a.id, nome=a.nome, id_local=a.local, id_periodo=a.periodo,
-            id_civilizacao=a.civilizacao, descricao=a.descricao,
+            a.id,
+            nome=a.nome,
+            id_local=a.local,
+            id_periodo=a.periodo,
+            id_civilizacao=a.civilizacao,
+            descricao=a.descricao,
             data_aquisicao=a.data_aquisicao,
         )
     art.remover(a.id)
     return "Artefato removido."
+
 
 def _exposicao(a):
     if a.acao == "listar":
@@ -150,7 +170,8 @@ def _relatorio(a):
     if a.acao == "exposicoes-pequenas":
         return rel.exposicoes_pequenas(a.max_artefatos)
     return rel.ranking_civilizacoes(a.min)
-    
+
+
 def executar(a):
     if a.grupo == "banco":
         if a.acao == "criar":
@@ -159,10 +180,13 @@ def executar(a):
         banco.povoar(a.limpar)
         return "Dados carregados."
     return {
-        "categoria": _categoria, "artefato": _artefato,
-        "exposicao": _exposicao, "relatorio": _relatorio,
+        "categoria": _categoria,
+        "artefato": _artefato,
+        "exposicao": _exposicao,
+        "relatorio": _relatorio,
     }[a.grupo](a)
-    
+
+
 def imprimir(res, como_json):
     if isinstance(res, str):
         print(res)

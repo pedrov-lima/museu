@@ -8,7 +8,12 @@ from museu.servicos import categoria as cat
 from museu.servicos import exposicao as exp
 from museu.servicos import relatorio as rel
 
-CAMPOS = dict(id_local=1, id_periodo=6, id_civilizacao=1, data_aquisicao="2024-05-01")
+CAMPOS = {
+    "id_local": 1,
+    "id_periodo": 6,
+    "id_civilizacao": 1,
+    "data_aquisicao": "2024-05-01",
+}
 
 
 def vinculos(consultar, id_exposicao):
@@ -90,7 +95,9 @@ def test_exposicao_crud():
 
 def test_exposicao_erros_e_remocao(consultar):
     with pytest.raises(Conflito, match="Já existe uma exposição"):
-        exp.criar(nome="Tesouros do Nilo", data_inicio="2023-03-01", data_fim="2023-08-31")
+        exp.criar(
+            nome="Tesouros do Nilo", data_inicio="2023-03-01", data_fim="2023-08-31"
+        )
     with pytest.raises(DadosInvalidos, match="início"):  # validação (Pydantic)
         exp.criar(nome="Y", data_inicio="2027-03-01", data_fim="2027-02-01")
     with pytest.raises(DadosInvalidos, match="início"):  # CHECK do banco traduzido
@@ -130,12 +137,14 @@ def test_adicionar_artefatos_erros():
 
 # ---------- tradução de erros do banco ----------
 def test_traduzir_check_violation():
-    with pytest.raises(psycopg.errors.CheckViolation) as exc:
-        with db.pool().connection() as conn:
-            conn.execute(
-                "INSERT INTO exposicao (nome, data_inicio, data_fim) "
-                "VALUES ('X', '2027-02-01', '2027-01-01')"
-            )
+    with (
+        pytest.raises(psycopg.errors.CheckViolation) as exc,
+        db.pool().connection() as conn,
+    ):
+        conn.execute(
+            "INSERT INTO exposicao (nome, data_inicio, data_fim) "
+            "VALUES ('X', '2027-02-01', '2027-01-01')"
+        )
     erro = traduzir(exc.value)
     assert isinstance(erro, DadosInvalidos)
     assert "início" in str(erro)
@@ -149,7 +158,11 @@ def test_relatorio_exposicoes_pequenas():  # LEFT JOIN + GROUP BY + HAVING
 
 
 def test_relatorio_ranking_e_validacao():
-    assert [r["nome"] for r in rel.ranking_civilizacoes(3)] == ["Egípcia", "Grega", "Romana"]
+    assert [r["nome"] for r in rel.ranking_civilizacoes(3)] == [
+        "Egípcia",
+        "Grega",
+        "Romana",
+    ]
     with pytest.raises(DadosInvalidos):
         rel.ranking_civilizacoes(-1)
 

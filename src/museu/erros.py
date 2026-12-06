@@ -43,13 +43,13 @@ MENSAGENS = {
 def traduzir(e: psycopg.errors.IntegrityError) -> ErroDominio:
     """Converte uma violação de restrição em erro do domínio.
 
-        O PostgreSQL informa o NOME da restrição violada (e.diag.constraint_name).
-        Por isso as restrições do esquema têm nomes fixos (uq_, fk_, ck_, pk_):
-        cada nome mapeia para uma mensagem em português em MENSAGENS.
-        CHECK vira DadosInvalidos (422 na API); unicidade e chave estrangeira
-        viram Conflito (409).
-        """    
-        msg = MENSAGENS.get(
+    O PostgreSQL informa o NOME da restrição violada (e.diag.constraint_name).
+    Por isso as restrições do esquema têm nomes fixos (uq_, fk_, ck_, pk_):
+    cada nome mapeia para uma mensagem em português em MENSAGENS.
+    CHECK vira DadosInvalidos (422 na API); unicidade e chave estrangeira
+    viram Conflito (409).
+    """
+    msg = MENSAGENS.get(
         e.diag.constraint_name, "A operação viola uma restrição do banco de dados."
     )
     if isinstance(e, psycopg.errors.CheckViolation):

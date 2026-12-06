@@ -1,3 +1,13 @@
+"""Interface web, feita com FastAPI.
+
+Usa os mesmos serviços da CLI. Os erros do domínio viram status HTTP, sempre
+no formato {"erros": [...]}:
+    422  dados inválidos ou regra violada
+    404  registro não encontrado
+    409  duplicidade, referência ou conflito de regra
+    503  banco indisponível ou esquema inexistente
+"""
+
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -49,18 +59,29 @@ async def _esquema(request, e):
 
 @app.exception_handler(RequestValidationError)
 async def _requisicao(request, e):
-    return _erro(422, ["Requisição inválida: verifique os parâmetros e o corpo enviado."])
+    return _erro(
+        422, ["Requisição inválida: verifique os parâmetros e o corpo enviado."]
+    )
 
 
 async def _indisponivel(request, e):
-    return _erro(503, ["Banco indisponível ou esquema inexistente (rode 'museu banco criar')."])
+    return _erro(
+        503, ["Banco indisponível ou esquema inexistente (rode 'museu banco criar')."]
+    )
 
 
 app.add_exception_handler(psycopg.OperationalError, _indisponivel)
 app.add_exception_handler(psycopg.errors.UndefinedTable, _indisponivel)
 
 
-CAMPOS_ARTEFATO = {"id_local", "id_periodo", "id_civilizacao", "nome", "descricao", "data_aquisicao"}
+CAMPOS_ARTEFATO = {
+    "id_local",
+    "id_periodo",
+    "id_civilizacao",
+    "nome",
+    "descricao",
+    "data_aquisicao",
+}
 CAMPOS_EXPOSICAO = {"nome", "data_inicio", "data_fim"}
 
 
@@ -102,9 +123,12 @@ def criar_artefato(corpo: dict[str, Any] = Body(...)):
 
 @app.get("/artefatos")
 def listar_artefatos(
-    nome: str | None = None, civilizacao: int | None = None,
-    periodo: int | None = None, local: int | None = None,
-    limite: int = 20, pagina: int = 1,
+    nome: str | None = None,
+    civilizacao: int | None = None,
+    periodo: int | None = None,
+    local: int | None = None,
+    limite: int = 20,
+    pagina: int = 1,
 ):
     return art.listar(nome, civilizacao, periodo, local, limite, pagina)
 
@@ -131,8 +155,9 @@ def criar_exposicao(corpo: dict[str, Any] = Body(...)):
 
 
 @app.get("/exposicoes")
-def listar_exposicoes(nome: str | None = None, em: str | None = None,
-                      limite: int = 20, pagina: int = 1):
+def listar_exposicoes(
+    nome: str | None = None, em: str | None = None, limite: int = 20, pagina: int = 1
+):
     return exp.listar(nome, em, limite, pagina)
 
 

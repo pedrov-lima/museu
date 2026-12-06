@@ -66,7 +66,7 @@ def atualizar(id_, **campos):
 def remover(id_):
     # Os vínculos com categorias são apagados e depois o artefato, na mesma
     # transação. Se o artefato estiver em alguma exposição, o DELETE viola
-    # fk_exposicao_artefato_artefato e o rollback restaura as categorias.    
+    # fk_exposicao_artefato_artefato e o rollback restaura as categorias.
     try:
         with db.pool().connection() as conn:
             repo.remover_artefatos(conn, id_)
@@ -75,6 +75,7 @@ def remover(id_):
         raise traduzir(e) from e
     if apagadas == 0:
         raise _nao_encontrada(id_)
+
 
 def adicionar_artefatos(id_exposicao, artefatos):
     """Vincula artefatos a uma exposição.
@@ -105,8 +106,12 @@ def adicionar_artefatos(id_exposicao, artefatos):
                 raise NaoEncontrado(f"Artefato(s) não encontrado(s): {lista}.")
             conflitos = repo.conflitos(
                 conn,
-                {"exposicao": id_exposicao, "ids": ids,
-                 "inicio": expo["data_inicio"], "fim": expo["data_fim"]},
+                {
+                    "exposicao": id_exposicao,
+                    "ids": ids,
+                    "inicio": expo["data_inicio"],
+                    "fim": expo["data_fim"],
+                },
             )
             if conflitos:
                 partes = [

@@ -1,8 +1,15 @@
+"""Validação dos dados de entrada com Pydantic.
+
+Os dados são validados ANTES de chegar ao SQL, com mensagens em português.
+É a primeira barreira; as restrições nomeadas do banco são a última, e o
+erros.traduzir converte as violações em mensagens do domínio.
+"""
+
+from datetime import date
+
 from pydantic import BaseModel, ValidationError, field_validator, model_validator
 
 from .erros import DadosInvalidos
-
-from datetime import date
 
 
 def _limpar_nome(v: str) -> str:
@@ -31,6 +38,7 @@ class CategoriaAtualizacao(BaseModel):
     def nome_ok(cls, v):
         return None if v is None else _limpar_nome(v)
 
+
 class ArtefatoNovo(BaseModel):
     id_local: int
     id_periodo: int
@@ -58,6 +66,7 @@ class ArtefatoAtualizacao(BaseModel):
     def nome_ok(cls, v):
         return None if v is None else _limpar_nome(v)
 
+
 class ExposicaoNova(BaseModel):
     nome: str
     data_inicio: date
@@ -71,7 +80,9 @@ class ExposicaoNova(BaseModel):
     @model_validator(mode="after")
     def datas_ok(self):
         if self.data_inicio > self.data_fim:
-            raise ValueError("A data de início não pode ser posterior à data de término.")
+            raise ValueError(
+                "A data de início não pode ser posterior à data de término."
+            )
         return self
 
 
@@ -88,8 +99,11 @@ class ExposicaoAtualizacao(BaseModel):
     @model_validator(mode="after")
     def datas_ok(self):
         if self.data_inicio and self.data_fim and self.data_inicio > self.data_fim:
-            raise ValueError("A data de início não pode ser posterior à data de término.")
+            raise ValueError(
+                "A data de início não pode ser posterior à data de término."
+            )
         return self
+
 
 class ArtefatosNaExposicao(BaseModel):
     artefatos: list[int]
@@ -102,7 +116,8 @@ class ArtefatosNaExposicao(BaseModel):
         if any(i < 1 for i in v):
             raise ValueError("Os ids dos artefatos devem ser positivos.")
         return v
-        
+
+
 def validar(modelo, **dados):
     try:
         return modelo(**dados)

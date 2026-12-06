@@ -1,3 +1,10 @@
+"""Pool de conexões com o PostgreSQL.
+
+Concentra a criação das conexões em um único ponto. Os serviços usam
+`db.pool().connection()` para abrir uma transação: commit ao sair do bloco,
+rollback se houver exceção.
+"""
+
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 

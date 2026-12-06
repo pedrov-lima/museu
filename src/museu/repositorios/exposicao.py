@@ -24,6 +24,7 @@ def remover_artefatos(conn, id_):
 def remover(conn, id_):
     return conn.execute(sql_de("exposicao_remover"), {"id": id_}).rowcount
 
+
 def bloquear(conn, id_):
     return conn.execute(sql_de("exposicao_bloquear"), {"id": id_}).fetchone()
 
