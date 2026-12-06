@@ -15,16 +15,13 @@ services:
       timeout: 3s
       retries: 20
 
+
   app:
     build: .
     env_file: .env
     environment:
       PGHOST: db      # no contêiner, o banco é acessado pelo nome do serviço
-    ports:
-      - "8000:8000"
-    depends_on:
-      db:
-        condition: service_healthy
+      PGPORT: "5432"  # porta interna do PostgreSQL na rede do Compose
 
 volumes:
   pgdata:

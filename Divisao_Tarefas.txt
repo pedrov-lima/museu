@@ -3,16 +3,16 @@ DIVISÃO DE TAREFAS DA EQUIPE — PROJETO MUSEU (TP3)
 O desenvolvimento da aplicação museu foi organizado entre os três integrantes do grupo de modo a cobrir todas as camadas da arquitetura (banco de dados, regras de negócio, interfaces CLI e Web, infraestrutura Docker, testes e documentação), garantindo integração contínua entre as entregas.
 
 ------------------------------------------------------------------------
-1. DANIEL — Banco de Dados, Consultas SQL e Relatórios
+1. DANIEL ANDRADE - 583190 — Banco de Dados, Consultas SQL e Relatórios
 ------------------------------------------------------------------------
 Responsável pela estruturação da camada de persistência em PostgreSQL (src/museu/sql/, src/museu/banco.py e src/museu/consultas/). Desenvolveu os scripts DDL de criação e recriação das tabelas, restrições de integridade e povoamento inicial do banco de dados. Também elaborou as consultas SQL explícitas utilizadas nas operações de CRUD, filtros, paginação e nos relatórios analíticos (empregando junções com LEFT JOIN, agrupamentos com GROUP BY, filtragem agregada com HAVING e bloqueios de linha com FOR UPDATE para controle de concorrência).
 
 ------------------------------------------------------------------------
-2. CAMILA — Regras de Negócio, Transações e Interface de Linha de Comando (CLI)
+2. MARIA CAMILA - 578631 — Regras de Negócio, Transações e Interface de Linha de Comando (CLI)
 ------------------------------------------------------------------------
 Responsável pela implementação da camada de acesso a dados, serviços de domínio, validação e interface CLI (src/museu/dto.py, src/museu/erros.py, src/museu/repositorios/, src/museu/servicos/ e src/museu/cli.py). Implementou os modelos de validação de entrada com Pydantic, o mapeamento de exceções do PostgreSQL para erros de domínio e o controle transacional nas operações críticas — com destaque para a vinculação de artefatos a exposições (verificação de existência, checagem de conflito de datas e rollback automático em caso de falha) e as remoções em transação única. Também construiu os subcomandos do argparse, a formatação tabular e JSON (--json) e os códigos de saída da CLI.
 
 ------------------------------------------------------------------------
-3. PEDRO VICTOR — API Web, Containerização, Testes Automatizados e Documentação
+3. PEDRO VICTOR - 580313 — API Web, Containerização, Testes Automatizados e Documentação
 ------------------------------------------------------------------------
 Responsável pela camada de exposição web, ambiente de execução, verificação de qualidade e documentação (src/museu/api.py, compose.yaml, Dockerfile, tests/ e README.md). Desenvolveu os endpoints REST com FastAPI, configurando o tratamento de respostas e códigos de status HTTP (404, 409, 422 e 503) padronizados em português. Configurou a orquestração com Docker Compose (postgres:16 com healthcheck e serviço da aplicação), implementou os testes automatizados com pytest cobrindo validações, repositórios, transações, CLI e API, executou a padronização de código com ruff e redigiu a documentação técnica do repositório.
