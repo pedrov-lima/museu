@@ -11,7 +11,6 @@ O mesmo código funciona com banco local, na nuvem ou no Docker: a aplicação l
 
 ## Instalação
 ````bash
-- git clone https://github.com/pedrov-lima/museu.git   # clona o repositório do projeto
 - cd museu              # entra na pasta do projeto
 - uv sync --locked      # cria o ambiente virtual e instala as dependências exatas do uv.lock
 - cp .env.example .env  # cria o arquivo .env local a partir do modelo
