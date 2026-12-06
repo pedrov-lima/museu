@@ -1,3 +1,5 @@
+-- Dois períodos se sobrepõem quando cada um começa antes de o outro terminar.
+-- Retorna os artefatos que já estão em outra exposição nesse intervalo.
 SELECT a.id_artefato, a.nome AS artefato, e.id_exposicao, e.nome AS exposicao
 FROM exposicao_artefato ea
 JOIN exposicao e ON e.id_exposicao = ea.id_exposicao

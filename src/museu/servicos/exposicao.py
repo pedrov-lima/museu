@@ -64,7 +64,9 @@ def atualizar(id_, **campos):
 
 
 def remover(id_):
-    # Uma transação: apaga os vínculos e a exposição; se algo falhar, nada muda.
+    # Os vínculos com categorias são apagados e depois o artefato, na mesma
+    # transação. Se o artefato estiver em alguma exposição, o DELETE viola
+    # fk_exposicao_artefato_artefato e o rollback restaura as categorias.    
     try:
         with db.pool().connection() as conn:
             repo.remover_artefatos(conn, id_)
@@ -75,6 +77,19 @@ def remover(id_):
         raise _nao_encontrada(id_)
 
 def adicionar_artefatos(id_exposicao, artefatos):
+    """Vincula artefatos a uma exposição.
+
+    Regra de domínio que uma restrição do banco não garante: um artefato não
+    pode estar em duas exposições com períodos sobrepostos.
+
+    Passos, todos na MESMA transação:
+      1. trava a exposição e os artefatos (FOR UPDATE), para que duas
+         operações simultâneas não passem pela verificação ao mesmo tempo;
+      2. confere se todos os artefatos existem;
+      3. busca conflitos de período com outras exposições;
+      4. só então insere todos os vínculos.
+    Se qualquer passo levantar erro, o rollback desfaz tudo: nada é gravado.
+    """
     dados = validar(ArtefatosNaExposicao, artefatos=artefatos)
     ids = sorted(set(dados.artefatos))
     try:

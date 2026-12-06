@@ -7,6 +7,12 @@ _pool: ConnectionPool | None = None
 
 
 def pool() -> ConnectionPool:
+    """Pool único de conexões, criado na primeira chamada.
+
+    Reaproveitar conexões evita abrir uma nova a cada requisição da API.
+    row_factory=dict_row devolve cada linha como dicionário, que a CLI e a
+    API convertem direto em tabela ou JSON.
+    """
     global _pool
     if _pool is None:
         _pool = ConnectionPool(

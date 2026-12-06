@@ -1,3 +1,5 @@
+-- COALESCE mantém o valor atual quando o parâmetro é nulo, então só os
+-- campos informados são alterados.
 UPDATE artefato SET
     id_local       = COALESCE(%(id_local)s, id_local),
     id_periodo     = COALESCE(%(id_periodo)s, id_periodo),
