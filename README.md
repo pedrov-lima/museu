@@ -1,4 +1,4 @@
-# museu
+# Museu
 
 Aplicação Python integrada ao PostgreSQL para o domínio de museu (TP3), seguindo a arquitetura de referência da disciplina com SQL explícito via **Psycopg 3**, transações controladas pela camada de serviço, validação de entrada com **Pydantic** e duas interfaces sobre o mesmo núcleo: **linha de comando (`argparse`)** e **web (`FastAPI`)**.
 
